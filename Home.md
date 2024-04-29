@@ -3,6 +3,8 @@
 ## Quarkus - Description
 
 Quarkus is a full-stack, Kubernetes-native Java framework made for Java virtual machines (JVMs) and native compilation, optimizing Java specifically for containers and enabling it to become an effective platform for serverless, cloud, and Kubernetes environments.
+![Quarkus](https://github.com/b3lix/quarkus/assets/44947981/82a407ec-eb86-45ad-80d3-daf6a29d277d)
+
 
 ## What is Quarkus
 
