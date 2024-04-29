@@ -1,5 +1,3 @@
-Absolutely! Here's the Markdown version of the information you provided. I've included some headings and formatting for better readability:
-
 **Quarkus Health Check for JWKS Keys #36352**
 
 **Issue Description & Requirements**
