@@ -1,0 +1,1 @@
+# quarkus.otel.traces.suppress-non-application-uris not working with quarkus.management.enabled [#36510](https://github.com/quarkusio/quarkus/issues/36510)
