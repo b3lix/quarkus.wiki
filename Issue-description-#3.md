@@ -64,4 +64,12 @@ No response
 Apache Maven 3.9.3
 
 ### Additional information
-No response
+Another case:  
+We have set these settings:
+```
+quarkus.management.enabled=true
+quarkus.management.host=localhost
+quarkus.management.port=9002
+quarkus.management.root-path=/management
+```
+The requests to /management/health and /management/metrics are being recorded now, which produces a lot of unnecessary traces.
