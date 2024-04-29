@@ -39,7 +39,7 @@ Quarkus integrates with a large number of Java libraries and standards. Some of 
 - **Kubernetes**: Quarkus has built-in support for Kubernetes, making it easy to deploy your applications on any Kubernetes cluster.
 
 ## Current phase of project and its issues
-Quarkus is in an active development phase rather than a maintenance/evolution phase. Quarkus is evolving project with frequent releases. Project is actively developing new features, improving existing functionality, and possibly exploring new directions. The project also has a vibrant community with contributions from many organizations and individual contributors. 
+Quarkus is in an active development phase rather than a maintenance/evolution phase. Quarkus is evolving project with frequent releases. Project is actively developing new features, improving existing functionality, and possibly exploring new directions.
 Speaking of issues, there are a lot of them for fixing or enhancing functionality.
 Below is repository's activity for past month, also with number of issues:
 
