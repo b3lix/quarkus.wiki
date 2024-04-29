@@ -14,6 +14,9 @@ Quarkus is designed to work with popular Java standards, frameworks, and librari
 
 Quarkus is a rapidly evolving project with a vibrant community. It's backed by Red Hat and has contributions from many organizations and individual contributors. The project is very active, with frequent releases and a growing number of contributors.
 
+![contributionschart](https://github.com/b3lix/quarkus/assets/44947981/fd160eea-1c56-44f0-8c56-5c00672e021c)
+
+
 ## How important is it?
 
 Quarkus is important because it addresses the problem of high memory consumption and slow startup times for Java applications running in containers. By optimizing Java for containers and enabling it to run as native code, Quarkus makes Java a viable choice for microservices, serverless, and other cloud-native application architectures.
