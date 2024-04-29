@@ -1,5 +1,4 @@
-# Issue Title
-Fix for Incorrect Kubernetes Port Annotation
+# Kubernetes extension uses wrong metrics port when management interface is in use [#37904](https://github.com/quarkusio/quarkus/issues/37904)
 
 # Issue Description & Requirements
 
@@ -7,12 +6,34 @@ The issue is related to the incorrect port annotation when deploying Quarkus app
 
 The issue was discovered when deploying a Quarkus application to a Kubernetes cluster with the management interface enabled and a management port specified. The `prometheus.io/port` annotation was expected to be set to the value of the `quarkus.management.port` configuration, but it was set to the main application server port.
 
+When enabling the management interface like this:
+```
+quarkus.management.enable=true
+quarkus.management.port=9000
+```
+
+### Expected behavior
+
+deployment has following annotations
+```
+prometheus.io/scrape: "true"
+prometheus.io/path: /q/metrics
+prometheus.io/port: "9000"
+prometheus.io/scheme: http
+```
+### Actual behavior
+
+deployment has following annotations
+```
+prometheus.io/scrape: "true"
+prometheus.io/path: /q/metrics
+prometheus.io/port: "8080"
+prometheus.io/scheme: http
+```
+
 The requirement for the fix is to modify the `createAnnotations` method in the `KindProcessor` class to check if the management interface is enabled and if the annotation key is `"prometheus.io/port"`. If both conditions are true, the method should produce a new `KubernetesAnnotationBuildItem` with the key `k`, the value `managementPort`, and the target `KIND`. Otherwise, it should produce a new `KubernetesAnnotationBuildItem` with the key `k`, the value `v`, and the target `KIND`.
 
 This change should ensure that the `prometheus.io/port` annotation is correctly set to the management port when the management interface is enabled.
-
-# Changes to the Source Code Files
-The changes are made in the `KindProcessor.java` file in the `io.quarkus.kind.deployment` package. The `createAnnotations` method is updated to check if management is enabled and if the annotation key is `"prometheus.io/port"`. If both conditions are true, it produces a new `KubernetesAnnotationBuildItem` with the key `k`, the value `managementPort`, and the target `KIND`.
 
 # Design of the Fix
 The fix is designed to address the issue of incorrect port annotation when deploying Quarkus applications to Kubernetes. Specifically, the `prometheus.io/port` annotation is not correctly set when management is enabled. The design of the fix involves modifying the `createAnnotations` method in the `KindProcessor` class.
@@ -42,22 +63,17 @@ In other words, if management is enabled and the annotation key is `"prometheus.
 
 This design ensures that the `prometheus.io/port` annotation is correctly set based on the `quarkus.management.port` configuration when management is enabled. It also maintains the original behavior of the `createAnnotations` method when management is not enabled or the annotation key is not `"prometheus.io/port"`.
 
-# UML Use Case Written in PLANTUML
-```plantuml
-@startuml
-actor Developer
-participant "KindProcessor.java" as KP
-participant "KubernetesConfig" as KC
-participant "BuildProducer<KubernetesAnnotationBuildItem>" as BP
+# Changes to the Source Code Files
+The changes are made in the `KindProcessor.java` file in the `io.quarkus.kind.deployment` package. The `createAnnotations` method is updated to check if management is enabled and if the annotation key is `"prometheus.io/port"`. If both conditions are true, it produces a new `KubernetesAnnotationBuildItem` with the key `k`, the value `managementPort`, and the target `KIND`.
+![Changes to the code](https://github.com/b3lix/quarkus/assets/44947981/d483eee5-93ce-419d-8a9b-3d52d50e22d9)
 
-Developer -> KP : Calls createAnnotations(config, annotations)
-activate KP
-KP -> KC : Calls getAnnotations()
-activate KC
-KC --> KP : Returns map of annotations
-deactivate KC
-KP -> KP : Checks if management is enabled and if key is "prometheus.io/port"
-KP -> BP : Calls produce(new KubernetesAnnotationBuildItem(k, managementPort, KIND)) if conditions are met
-KP -> BP : Calls produce(new KubernetesAnnotationBuildItem(k, v, KIND)) if conditions are not met
-deactivate KP
-@enduml
+
+# UML Use Cases
+
+### Before the PR
+![UseCaseDiagramBefore](https://github.com/b3lix/quarkus/assets/44947981/094bfe76-23cf-4722-997d-ecea5d7fcd5c)
+
+
+
+### After the PR
+![UseCaseDiagramAfter](https://github.com/b3lix/quarkus/assets/44947981/59420541-d988-4c37-8c0a-1935a5fd6015)
