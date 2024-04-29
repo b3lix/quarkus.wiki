@@ -1,4 +1,4 @@
-# Quarkus Maintainability Analysisroject Maintainability Analysis
+# Quarkus Project Maintainability Analysis
 
 ## Project Structure
 ![projectStructure](https://github.com/b3lix/quarkus/assets/44947981/24cd2425-0137-4d11-a337-a9d1f2a61505)
