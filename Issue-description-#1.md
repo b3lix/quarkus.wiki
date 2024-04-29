@@ -5,6 +5,8 @@
 * When building native Quarkus applications using the smallrye-jwt extension, keys are normally retrieved at build time or at least their location is provided. If there's a typo in a local location, the build fails immediately. 
 * **Enhancement Request:** Make this behavior consistent for remote HTTP(s) locations. Currently, failures in accessing remote keys only occur at runtime. 
 * **Goal:** Address this without breaking backwards compatibility.
+
+
 ![firefox_bUncWxXRXr](https://github.com/b3lix/quarkus/assets/44947981/545420a3-ca3b-43c6-beaa-654e6649a268)
 
 **Design of the Fix**
@@ -24,6 +26,18 @@ First a new configuration attribute was introduced to avoid disrupting existing 
     * Complexity of relationships between several repositories.
     * Build time due to the size of these repositories.
     * Difficulty in direct testing (bug specific to native builds + remote JWKS). Needed to create a workaround for simulated releases.
+
+## UML Use Cases
+
+### before the PR
+
+![before](https://github.com/b3lix/quarkus/assets/45271116/6f7eae0d-db76-4427-9f14-f8b7245135d9)
+
+### after the PR
+
+![after](https://github.com/b3lix/quarkus/assets/45271116/e7063cb9-e38a-4171-906d-8c766a7b5a09)
+
+
 
 **Submit the Fix**
 
