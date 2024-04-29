@@ -76,3 +76,18 @@ The requests to /management/health and /management/metrics are being recorded no
 
 ## Design of the fix
 This issue is related to `OpenTelemetry` extension. While investigating this issue, we went through files in `quarkus/extensions/opentelemetry/` to search where `suppressNonApplicationUris` and related variables are used.
+For reproducing this issue, we created application using quarkus. Application contains following extension:
+```
+resteasy
+smallrye-health
+config-yaml
+arc
+rest-client-reactive-jackson
+opentelemetry-exporter
+```
+
+## Communication with the community
+During work on this issue, we contacted developer working on quarkus project. We asked for help, help was delivered specifically with building the application and providing useful documentation and links. This helped for better understanding of issue, but still we did not manage to fix it.
+
+## Conclusion
+This fix was not successfully submitted before deadline, because of complexity, time and lack of knowledge with related part of a project. Main issue we faced was during setting up application, with specific dependencies, which have older versions. We faced inconsistencies and problems during building the app.
