@@ -12,7 +12,7 @@ Quarkus is designed to work with popular Java standards, frameworks, and librari
 
 ## How alive is the project?
 
-Quarkus is a rapidly evolving project with a vibrant community. It's backed by Red Hat and has contributions from many organizations and individual contributors. The project is very active, with frequent releases and a growing number of contributors.
+Quarkus is a rapidly evolving project with a vibrant community. It's backed by Red Hat and has contributions from many organizations and individual contributors. The project is very active, with frequent releases and a steady number of contributors.
 
 ![contributionschart](https://github.com/b3lix/quarkus/assets/44947981/fd160eea-1c56-44f0-8c56-5c00672e021c)
 
@@ -23,7 +23,7 @@ Quarkus is important because it addresses the problem of high memory consumption
 
 ## What is it good for?
 
-Quarkus is good for creating efficient, fast, and lightweight microservices. It's also an excellent choice for serverless applications due to its fast startup time and low memory footprint. Quarkus is also a good fit for applications that need to be deployed on Kubernetes, as it has built-in support for health checks, configuration, and more.
+Quarkus is good for creating efficient, fast, and lightweight microservices. It's also an excellent choice for serverless applications due to its fast startup time and low memory footprint. Quarkus is also a good fit for applications that need to be deployed on Kubernetes, as it has built-in support for health checks, configuration, and more while being easily extensible
 
 ## What technologies are involved?
 
