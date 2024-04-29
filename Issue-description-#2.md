@@ -94,4 +94,4 @@ The fix for the issue has been implemented and is ready for review. Here are the
 
 You can review the Pull Request at the following link: [Pull Request #2](https://github.com/b3lix/quarkus/pull/2)
 
-Once the Pull Request is approved,hopefully it can be merged to integrate the fix into the main Quarkus repository.
+Once the Pull Request is approved, hopefully it can be merged to integrate the fix into the main Quarkus repository.
