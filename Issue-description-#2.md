@@ -2,7 +2,14 @@
 Fix for Incorrect Kubernetes Port Annotation
 
 # Issue Description & Requirements
-The issue is related to the incorrect port annotation when deploying Quarkus applications to Kubernetes. The `prometheus.io/port` annotation is not correctly set when management is enabled. The requirement is to correctly set the `prometheus.io/port` annotation based on the `quarkus.management.port` configuration.
+
+The issue is related to the incorrect port annotation when deploying Quarkus applications to Kubernetes with the management interface enabled. The `prometheus.io/port` annotation is not correctly set to the management port, but instead, it is set to the main application server port.
+
+The issue was discovered when deploying a Quarkus application to a Kubernetes cluster with the management interface enabled and a management port specified. The `prometheus.io/port` annotation was expected to be set to the value of the `quarkus.management.port` configuration, but it was set to the main application server port.
+
+The requirement for the fix is to modify the `createAnnotations` method in the `KindProcessor` class to check if the management interface is enabled and if the annotation key is `"prometheus.io/port"`. If both conditions are true, the method should produce a new `KubernetesAnnotationBuildItem` with the key `k`, the value `managementPort`, and the target `KIND`. Otherwise, it should produce a new `KubernetesAnnotationBuildItem` with the key `k`, the value `v`, and the target `KIND`.
+
+This change should ensure that the `prometheus.io/port` annotation is correctly set to the management port when the management interface is enabled.
 
 # Changes to the Source Code Files
 The changes are made in the `KindProcessor.java` file in the `io.quarkus.kind.deployment` package. The `createAnnotations` method is updated to check if management is enabled and if the annotation key is `"prometheus.io/port"`. If both conditions are true, it produces a new `KubernetesAnnotationBuildItem` with the key `k`, the value `managementPort`, and the target `KIND`.
