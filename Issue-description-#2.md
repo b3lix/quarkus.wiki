@@ -77,3 +77,21 @@ The changes are made in the `KindProcessor.java` file in the `io.quarkus.kind.de
 
 ### After the PR
 ![UseCaseDiagramAfter](https://github.com/b3lix/quarkus/assets/44947981/59420541-d988-4c37-8c0a-1935a5fd6015)
+
+# Submit the Fix
+
+The fix for the issue has been implemented and is ready for review. Here are the steps I followed to submit the fix, having in consideration the contribution guide of Quarkus.
+
+1. Forked the Quarkus repository: We have forked the [Quarkus repository](https://github.com/quarkusio/quarkus) to one team member GitHub account.
+
+2. Created a new branch: I created a new branch `fix/incorrect-kubernetes-port` in my forked repository to work on the fix.
+
+3. Implemented the fix: I have made the necessary changes in the `KindProcessor.java` file to correctly set the `prometheus.io/port` annotation based on the `quarkus.management.port` configuration when management is enabled.
+
+4. Pushed the changes: I have committed the changes and pushed them to the `fix/incorrect-kubernetes-port` branch in my forked repository.
+
+5. Created a Pull Request: I have created a Pull Request for review. The Pull Request contains a detailed description of the changes I made, the reason behind them, and how they fix the issue.
+
+You can review the Pull Request at the following link: [Pull Request #2](https://github.com/b3lix/quarkus/pull/2)
+
+Once the Pull Request is approved,hopefully it can be merged to integrate the fix into the main Quarkus repository.
