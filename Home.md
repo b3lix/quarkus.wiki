@@ -37,3 +37,12 @@ Quarkus integrates with a large number of Java libraries and standards. Some of 
 - **Vert.x**: For building reactive applications.
 - **Spring compatibility**: Quarkus offers compatibility layers for Spring Web, Spring Data JPA, Spring DI and Spring Security.
 - **Kubernetes**: Quarkus has built-in support for Kubernetes, making it easy to deploy your applications on any Kubernetes cluster.
+
+## Current phase of project and its issues
+Quarkus is in an active development phase rather than a maintenance/evolution phase. Quarkus is evolving project with frequent releases. Project is actively developing new features, improving existing functionality, and possibly exploring new directions. The project also has a vibrant community with contributions from many organizations and individual contributors. 
+Speaking of issues, there are a lot of them for fixing or enhancing functionality.
+Below is repository's activity for past month, also with number of issues:
+
+![April repo activity](https://github.com/b3lix/quarkus/assets/57191423/1252161a-9f13-4789-9873-2af590499b50)
+
+
