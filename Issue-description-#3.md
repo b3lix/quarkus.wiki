@@ -73,3 +73,6 @@ quarkus.management.port=9002
 quarkus.management.root-path=/management
 ```
 The requests to /management/health and /management/metrics are being recorded now, which produces a lot of unnecessary traces.
+
+## Source code files and dependencies
+This issue is related to `OpenTelemetry` extension. While investigating this issue, we went through files in `quarkus/extensions/opentelemetry/` to search where `suppressNonApplicationUris` and related variables are used.
