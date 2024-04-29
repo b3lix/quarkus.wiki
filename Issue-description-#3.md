@@ -76,7 +76,7 @@ The requests to /management/health and /management/metrics are being recorded no
 
 ## Design of the fix
 This issue is related to `OpenTelemetry` extension. While investigating this issue, we went through files in `quarkus/extensions/opentelemetry/` to search where `suppressNonApplicationUris` and related variables are used.
-For reproducing this issue, we created application using quarkus. Application contains following extension:
+For reproducing this issue, we created application using quarkus. Application contains following extensions:
 ```
 resteasy
 smallrye-health
@@ -85,6 +85,8 @@ arc
 rest-client-reactive-jackson
 opentelemetry-exporter
 ```
+
+After setting up, application, and tracing tool Jaeger, we enabled the management interface, and observed traces which should be suppressed. But the issue was reproduced successfully. 
 
 ## Communication with the community
 During work on this issue, we contacted developer working on quarkus project. We asked for help, help was delivered specifically with building the application and providing useful documentation and links. This helped for better understanding of issue, but still we did not manage to fix it.
